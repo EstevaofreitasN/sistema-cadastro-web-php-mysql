@@ -1,6 +1,6 @@
 # Sistema de Cadastro Web — PHP e MySQL
 
-> **Projeto de estudo avançado** de Estevão Freitas (Técnico em Informática pela ETEC), para **reproduzir aprendendo, passo a passo**. Não é um sistema profissional e não significa que já domino tudo — é o próximo degrau depois dos projetos simples.
+> **Projeto de estudo avançado** de Estevão Freitas, formado pela ETEC em Informática e Informática para Internet, para **reproduzir aprendendo, passo a passo**. Não é um sistema profissional e não significa domínio total — é um degrau de prática depois dos projetos feitos na ETEC.
 
 Um cadastro de usuário completo, juntando: **HTML** (formulário), **CSS** (aparência), **JavaScript** (validação no navegador), **PHP** (receber e salvar) e **MySQL** (guardar os dados).
 
@@ -10,6 +10,7 @@ Um cadastro de usuário completo, juntando: **HTML** (formulário), **CSS** (apa
 - `config.example.php` — modelo de conexão (copiar para `config.php`)
 - `index.php` — formulário com CSS e validação em JavaScript
 - `salvar.php` — valida no servidor, gera hash da senha e salva com prepared statement
+- `.gitignore` — impede enviar `config.php` com senha local
 
 ## Como recriar por partes (ensino passo a passo)
 
@@ -37,12 +38,6 @@ Um cadastro de usuário completo, juntando: **HTML** (formulário), **CSS** (apa
 2. Abra `http://localhost:8000`, cadastre um usuário de teste.
 3. Confira no MySQL se a linha apareceu (com hash, não com a senha).
 4. Tente cadastrar o mesmo e-mail de novo e veja o erro tratado.
-
-## O que aprendi / vou aprender
-
-- Como front-end e back-end conversam (formulário → PHP → MySQL)
-- Por que validar nos dois lados
-- Hash de senha e prepared statements
 
 ## Próximos passos (futuro)
 
