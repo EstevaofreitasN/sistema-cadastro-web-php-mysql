@@ -1,46 +1,51 @@
 # Sistema de Cadastro Web — PHP e MySQL
 
-> **Projeto de estudo avançado** de Estevão Freitas, formado pela ETEC em Informática e Informática para Internet, para **reproduzir aprendendo, passo a passo**. Não é um sistema profissional e não significa domínio total — é um degrau de prática depois dos projetos feitos na ETEC.
+Sistema web de cadastro de usuários desenvolvido por **Estevão Freitas**, formado pela ETEC em Informática e Informática para Internet.
 
-Um cadastro de usuário completo, juntando: **HTML** (formulário), **CSS** (aparência), **JavaScript** (validação no navegador), **PHP** (receber e salvar) e **MySQL** (guardar os dados).
+## Funcionalidades
 
-## Arquivos
+- Formulário de cadastro com nome, e-mail e senha
+- Validação no navegador e no servidor
+- Persistência em MySQL com PDO
+- Proteção contra SQL injection com prepared statements
+- Armazenamento seguro de senha com `password_hash`
+- Tratamento de e-mail duplicado
 
-- `database.sql` — cria o banco e a tabela `usuarios`
-- `config.example.php` — modelo de conexão (copiar para `config.php`)
-- `index.php` — formulário com CSS e validação em JavaScript
-- `salvar.php` — valida no servidor, gera hash da senha e salva com prepared statement
-- `.gitignore` — impede enviar `config.php` com senha local
+## Tecnologias
 
-## Como recriar por partes (ensino passo a passo)
+HTML, CSS, JavaScript, PHP e MySQL.
 
-### Parte 1 — Banco de dados
-1. Abra o MySQL e execute `database.sql` um bloco por vez.
-2. Confira a tabela com `SELECT id, nome, email FROM usuarios;`.
+## Estrutura
 
-### Parte 2 — Conexão
-1. Copie `config.example.php` para `config.php`.
-2. Ajuste usuário e senha **locais**. Nunca envie `config.php` com senha para o GitHub.
+- `database.sql` — criação do banco e da tabela `usuarios`
+- `config.example.php` — modelo de conexão com o banco
+- `index.php` — interface do formulário e validação em JavaScript
+- `salvar.php` — validação no servidor e persistência dos dados
+- `.gitignore` — exclusão da configuração local do versionamento
 
-### Parte 3 — Formulário
-1. Recrie `index.php` só com HTML e teste no navegador.
-2. Adicione o CSS e mude uma cor para ver o efeito.
-3. Adicione o JavaScript que confere o tamanho da senha.
+## Configuração e execução
 
-### Parte 4 — Salvar no banco
-1. Recrie `salvar.php` recebendo `$_POST`.
-2. Valide nome, e-mail e senha no servidor (nunca confie só no navegador).
-3. Use `password_hash` — senha pura nunca vai para o banco.
-4. Use prepared statement (`prepare` + `execute`) contra SQL injection.
+1. Executar `database.sql` em um servidor MySQL.
+2. Copiar `config.example.php` para `config.php` e ajustar as credenciais locais.
+3. Na pasta do projeto, executar `php -S localhost:8000`.
+4. Acessar `http://localhost:8000` no navegador.
 
-### Parte 5 — Testar tudo
-1. Na pasta do projeto: `php -S localhost:8000`
-2. Abra `http://localhost:8000`, cadastre um usuário de teste.
-3. Confira no MySQL se a linha apareceu (com hash, não com a senha).
-4. Tente cadastrar o mesmo e-mail de novo e veja o erro tratado.
+## Funcionamento interno
 
-## Próximos passos (futuro)
+### Banco de dados
+A tabela `usuarios` armazena identificador, nome, e-mail único, hash da senha e data de criação.
 
-- Tela de login com `password_verify`
-- Listar usuários cadastrados
-- Separar CSS e JavaScript em arquivos próprios
+### Conexão
+A conexão utiliza PDO com `ERRMODE_EXCEPTION` e charset `utf8mb4`. As credenciais reais ficam apenas no arquivo local `config.php`, fora do repositório.
+
+### Formulário e validação
+O JavaScript valida o tamanho mínimo da senha antes do envio. O PHP repete a validação no servidor, incluindo formato do e-mail com `filter_var`.
+
+### Persistência e segurança
+A senha é convertida com `password_hash` antes da gravação. A inserção usa prepared statement com parâmetros nomeados, separando a consulta SQL dos dados informados.
+
+## Evoluções previstas
+
+- Autenticação com `password_verify`
+- Listagem e gerenciamento de usuários
+- Separação de CSS e JavaScript em arquivos próprios
